@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-24T07:56:00-08:00",
+  "updated": "2026-11-28T07:57:00-08:00",
   "goal": 40000,
-  "totalRaised": 42861,
-  "campaignTotalShown": 46139,
+  "totalRaised": 42961,
+  "campaignTotalShown": 46239,
   "topEarners": [
     {
       "rank": 1,
@@ -202,16 +202,16 @@
       "studentsWithMoney": 6
     },
     {
+      "teacher": "Hanson",
+      "grade": "4",
+      "total": 1020,
+      "studentsWithMoney": 8
+    },
+    {
       "teacher": "Long",
       "grade": "5",
       "total": 951,
       "studentsWithMoney": 6
-    },
-    {
-      "teacher": "Hanson",
-      "grade": "4",
-      "total": 920,
-      "studentsWithMoney": 7
     },
     {
       "teacher": "Cabellon",
@@ -253,8 +253,8 @@
     },
     {
       "grade": "4",
-      "total": 2083,
-      "studentsWithMoney": 13
+      "total": 2183,
+      "studentsWithMoney": 14
     },
     {
       "grade": "5",
