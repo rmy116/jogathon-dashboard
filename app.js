@@ -140,7 +140,7 @@ function clear(node) {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
 
-function addRow(list, { rank, title, meta, amount, pct }) {
+function addRow(list, { rank, title, meta, math, amount, pct }) {
   const li = document.createElement("li");
   li.className = "row";
   li.style.setProperty("--pct", String(pct));
@@ -165,6 +165,12 @@ function addRow(list, { rank, title, meta, amount, pct }) {
     sub.className = "meta";
     sub.textContent = meta;
     who.appendChild(sub);
+  }
+  if (math) {
+    const eq = document.createElement("div");
+    eq.className = "meta math";
+    eq.textContent = math;
+    who.appendChild(eq);
   }
 
   const amt = document.createElement("div");
@@ -203,11 +209,11 @@ function fillBoard(list, rows, textOf, valueOf) {
   const amounts = rows.map((row) => cents(valueOf(row.item)) ?? 0);
   const max = Math.max(...amounts, 1);
   rows.forEach((row) => {
-    const { title, meta } = textOf(row.item);
+    const { title, meta, math } = textOf(row.item);
     const amount = valueOf(row.item);
     const value = cents(amount) ?? 0;
     const pct = Math.max(0, Math.min(100, Math.round((value / max) * 100)));
-    addRow(list, { rank: row.rank, title, meta, amount, pct });
+    addRow(list, { rank: row.rank, title, meta, math, amount, pct });
   });
 }
 
@@ -315,6 +321,46 @@ function render(data) {
     }),
     (row) => row.total,
   );
+
+  // Dollars per student: class total / roster count. Shown only when every class has a usable count.
+  const perStudentSection = $("per-student");
+  const sized = classes.filter((row) => Number.isFinite(asNumber(row.classSize)) && asNumber(row.classSize) > 0
+    && Number.isFinite(asNumber(row.perChild)));
+  if (perStudentSection && classes.length && sized.length === classes.length) {
+    const rankedPerStudent = sized
+      .map((item, index) => ({ item, index }))
+      .sort((a, b) => {
+        const diff = (cents(b.item.perChild) ?? -1) - (cents(a.item.perChild) ?? -1);
+        if (diff) return diff;
+        return (cents(b.item.total) ?? -1) - (cents(a.item.total) ?? -1)
+          || teacherLabel(a.item.teacher).localeCompare(teacherLabel(b.item.teacher)) || a.index - b.index;
+      })
+      .map((entry, index, all) => {
+        const value = cents(entry.item.perChild);
+        const previous = index > 0 ? cents(all[index - 1].item.perChild) : null;
+        entry.rank = value !== null && value === previous ? all[index - 1].rank : index + 1;
+        return entry;
+      });
+    fillBoard(
+      $("per-student-list"),
+      rankedPerStudent,
+      (row) => {
+        const size = Math.round(asNumber(row.classSize));
+        const noun = size === 1 ? "student" : "students";
+        return {
+          title: teacherLabel(row.teacher) || "Class",
+          meta: gradeName(row.grade),
+          math: `${money(row.total)} ÷ ${size.toLocaleString("en-US")} ${noun} = ${money(row.perChild)} per student`,
+        };
+      },
+      (row) => row.perChild,
+    );
+    perStudentSection.hidden = false;
+  } else if (perStudentSection) {
+    perStudentSection.hidden = true;
+    const link = document.querySelector('.jump a[href="#per-student"]');
+    if (link) link.style.display = "none";
+  }
 
   const rankedGrades = grades
     .map((item, index) => ({ item, index }))
