@@ -61,6 +61,7 @@
     <nav class="jump" aria-label="Scoreboard sections">
       <a href="#earners">Top students</a>
       <a href="#classes">Classes</a>
+      <a href="#per-student">Per student</a>
       <a href="#grades">Grades</a>
     </nav>
 
@@ -74,6 +75,12 @@
       <h2>Classes</h2>
       <p class="intro">Every class, ranked by total raised. The count is students with donations.</p>
       <ol class="board" id="classes-list"></ol>
+    </section>
+
+    <section id="per-student" hidden>
+      <h2>Dollars per student</h2>
+      <p class="intro">Each class total divided by the number of students in the class, rounded to whole dollars.</p>
+      <ol class="board" id="per-student-list"></ol>
     </section>
 
     <section id="grades">
