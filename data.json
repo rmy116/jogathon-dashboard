@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-29T07:54:00-08:00",
+  "updated": "2026-11-29T19:57:00-08:00",
   "goal": 40000,
-  "totalRaised": 42961,
-  "campaignTotalShown": 46239,
+  "totalRaised": 43211,
+  "campaignTotalShown": 46489,
   "topEarners": [
     {
       "rank": 1,
@@ -16,7 +16,7 @@
       "name": "Piper T.",
       "grade": "K",
       "teacher": "Bauer",
-      "amount": 1547
+      "amount": 1672
     },
     {
       "rank": 3,
@@ -115,109 +115,145 @@
       "teacher": "Merin",
       "grade": "PS",
       "total": 5808,
-      "studentsWithMoney": 20
+      "studentsWithMoney": 20,
+      "classSize": 29,
+      "perChild": 200
     },
     {
       "teacher": "Mathers",
       "grade": "5",
       "total": 5256,
-      "studentsWithMoney": 13
+      "studentsWithMoney": 13,
+      "classSize": 24,
+      "perChild": 219
     },
     {
       "teacher": "Ruppert",
       "grade": "TK",
       "total": 4111,
-      "studentsWithMoney": 14
+      "studentsWithMoney": 14,
+      "classSize": 23,
+      "perChild": 179
     },
     {
       "teacher": "Bauer",
       "grade": "K",
-      "total": 3134,
-      "studentsWithMoney": 12
+      "total": 3259,
+      "studentsWithMoney": 12,
+      "classSize": 21,
+      "perChild": 155
     },
     {
       "teacher": "Mongkolkasetarin",
       "grade": "K",
       "total": 3109,
-      "studentsWithMoney": 12
+      "studentsWithMoney": 12,
+      "classSize": 22,
+      "perChild": 141
     },
     {
       "teacher": "Nguyen",
       "grade": "TK",
       "total": 3074,
-      "studentsWithMoney": 14
+      "studentsWithMoney": 14,
+      "classSize": 21,
+      "perChild": 146
     },
     {
       "teacher": "Bray",
       "grade": "2",
       "total": 2581,
-      "studentsWithMoney": 11
+      "studentsWithMoney": 11,
+      "classSize": 20,
+      "perChild": 129
     },
     {
       "teacher": "Reynolds",
       "grade": "2",
       "total": 2540,
-      "studentsWithMoney": 11
+      "studentsWithMoney": 11,
+      "classSize": 20,
+      "perChild": 127
     },
     {
       "teacher": "Dusserre",
       "grade": "3",
       "total": 2041,
-      "studentsWithMoney": 9
+      "studentsWithMoney": 9,
+      "classSize": 19,
+      "perChild": 107
     },
     {
       "teacher": "Hawkins",
       "grade": "3",
       "total": 1874,
-      "studentsWithMoney": 11
+      "studentsWithMoney": 11,
+      "classSize": 20,
+      "perChild": 94
     },
     {
       "teacher": "Kline/Stefano",
       "grade": "1",
       "total": 1501,
-      "studentsWithMoney": 9
+      "studentsWithMoney": 9,
+      "classSize": 23,
+      "perChild": 65
     },
     {
       "teacher": "Elston",
       "grade": "1",
       "total": 1491,
-      "studentsWithMoney": 11
+      "studentsWithMoney": 11,
+      "classSize": 21,
+      "perChild": 71
     },
     {
       "teacher": "Calvert",
       "grade": "3",
       "total": 1350,
-      "studentsWithMoney": 8
+      "studentsWithMoney": 8,
+      "classSize": 19,
+      "perChild": 71
     },
     {
       "teacher": "Frazier",
       "grade": "6",
-      "total": 1201,
-      "studentsWithMoney": 10
+      "total": 1276,
+      "studentsWithMoney": 10,
+      "classSize": 23,
+      "perChild": 55
     },
     {
       "teacher": "Jennings",
       "grade": "4",
       "total": 1164,
-      "studentsWithMoney": 6
+      "studentsWithMoney": 6,
+      "classSize": 22,
+      "perChild": 53
     },
     {
       "teacher": "Hanson",
       "grade": "4",
       "total": 1020,
-      "studentsWithMoney": 8
+      "studentsWithMoney": 8,
+      "classSize": 21,
+      "perChild": 49
     },
     {
       "teacher": "Long",
       "grade": "5",
       "total": 951,
-      "studentsWithMoney": 6
+      "studentsWithMoney": 6,
+      "classSize": 23,
+      "perChild": 41
     },
     {
       "teacher": "Cabellon",
       "grade": "6",
-      "total": 757,
-      "studentsWithMoney": 5
+      "total": 807,
+      "studentsWithMoney": 5,
+      "classSize": 22,
+      "perChild": 37
     }
   ],
   "grades": [
@@ -233,7 +269,7 @@
     },
     {
       "grade": "K",
-      "total": 6243,
+      "total": 6368,
       "studentsWithMoney": 24
     },
     {
@@ -263,7 +299,7 @@
     },
     {
       "grade": "6",
-      "total": 1958,
+      "total": 2083,
       "studentsWithMoney": 15
     }
   ]
