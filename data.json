@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-29T19:57:00-08:00",
+  "updated": "2026-12-02T08:01:00-08:00",
   "goal": 40000,
-  "totalRaised": 43211,
-  "campaignTotalShown": 46489,
+  "totalRaised": 43311,
+  "campaignTotalShown": 46589,
   "topEarners": [
     {
       "rank": 1,
@@ -162,10 +162,10 @@
     {
       "teacher": "Bray",
       "grade": "2",
-      "total": 2581,
+      "total": 2631,
       "studentsWithMoney": 11,
       "classSize": 20,
-      "perChild": 129
+      "perChild": 132
     },
     {
       "teacher": "Reynolds",
@@ -250,10 +250,10 @@
     {
       "teacher": "Cabellon",
       "grade": "6",
-      "total": 807,
+      "total": 857,
       "studentsWithMoney": 5,
       "classSize": 22,
-      "perChild": 37
+      "perChild": 39
     }
   ],
   "grades": [
@@ -279,7 +279,7 @@
     },
     {
       "grade": "2",
-      "total": 5121,
+      "total": 5171,
       "studentsWithMoney": 22
     },
     {
@@ -299,7 +299,7 @@
     },
     {
       "grade": "6",
-      "total": 2083,
+      "total": 2133,
       "studentsWithMoney": 15
     }
   ]
