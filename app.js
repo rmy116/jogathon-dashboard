@@ -129,6 +129,15 @@ function sponsorshipDollars(data) {
   return Math.round(n);
 }
 
+function envelopeDollars(data) {
+  if (!data || typeof data !== "object" || !Object.prototype.hasOwnProperty.call(data, "envelopes")) {
+    return 0;
+  }
+  const n = asNumber(data.envelopes);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.round(n);
+}
+
 function medal(rank) {
   if (rank === 1) return "gold";
   if (rank === 2) return "silver";
@@ -230,7 +239,8 @@ function render(data) {
   }
 
   const sponsorships = sponsorshipDollars(data);
-  const headline = campaign + sponsorships;
+  const envelopes = envelopeDollars(data);
+  const headline = Math.round(campaign) + envelopes + sponsorships;
   const goalValue = asNumber(data.goal);
   const goal = Number.isFinite(goalValue) && goalValue > 0 ? goalValue : DEFAULT_GOAL;
   const pct = (headline / goal) * 100;
@@ -240,9 +250,12 @@ function render(data) {
   $("asof").textContent = asOfLabel(data.updated);
   $("total").textContent = money(headline);
   const sponsor = $("sponsor-line");
-  if (sponsorships > 0) {
+  const parts = [];
+  if (envelopes > 0) parts.push(`${money(envelopes)} in cash and checks`);
+  if (sponsorships > 0) parts.push(`${money(sponsorships)} in sponsorships`);
+  if (parts.length) {
     sponsor.hidden = false;
-    sponsor.textContent = `Includes ${money(sponsorships)} in sponsorships`;
+    sponsor.textContent = `Includes ${parts.join(" and ")}`;
   } else {
     sponsor.hidden = true;
     sponsor.textContent = "";
